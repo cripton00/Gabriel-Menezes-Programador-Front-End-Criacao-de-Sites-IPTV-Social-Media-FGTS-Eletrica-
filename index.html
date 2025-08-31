@@ -1,0 +1,358 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Services</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Poppins:wght@300;400;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .tech-banner {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            width: 100%;
+            max-width: 1200px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+        }
+        
+        .tech-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(64, 224, 208, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(138, 43, 226, 0.1) 0%, transparent 50%);
+            z-index: -1;
+        }
+        
+        .grid-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: -1;
+        }
+        
+        .header-text {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .services-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 3.5rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, #00ffff, #ff00ff, #00ff00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 300% 300%;
+            animation: gradientShift 3s ease infinite;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1.2rem;
+            font-weight: 300;
+        }
+        
+        .robot-container {
+            display: flex;
+            justify-content: center;
+            margin: 40px 0;
+            position: relative;
+        }
+        
+        .robot-image {
+            width: 300px;
+            height: 300px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .robot-image:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+        }
+        
+        .robot-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+
+
+}
+        
+        .robot-image:hover img {
+            transform: scale(1.05);
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            margin-top: 50px;
+        }
+        
+        .service-item {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 15px;
+            padding: 25px 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+        }
+        
+        .service-item:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+        }
+        
+        .service-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            display: inline-block;
+            background: linear-gradient(45deg, #00ffff, #ff00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            transition: transform 0.3s ease;
+        }
+        
+        .service-item:hover .service-icon {
+            transform: scale(1.2);
+        }
+        
+        .service-name {
+            color: white;
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+        
+        .service-desc {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+        
+        .pulse-dot {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: #00ffff;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        
+        .pulse-dot:nth-child(1) { top: 20%; left: 10%; }
+        .pulse-dot:nth-child(2) { top: 70%; right: 15%; }
+        .pulse-dot:nth-child(3) { bottom: 30%; left: 20%; }
+        .pulse-dot:nth-child(4) { top: 40%; right: 25%; }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(0.8); opacity: 0.7; }
+            50% { transform: scale(1.2); opacity: 1; }
+            100% { transform: scale(0.8); opacity: 0.7; }
+        }
+        
+        @media (max-width: 768px) {
+            .services-title {
+                font-size: 2.5rem;
+            }
+            
+            .robot-image {
+                width: 250px;
+                height: 250px;
+            }
+            
+            .services-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                gap: 20px;
+            }
+            
+            .tech-banner {
+                padding: 30px 20px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .services-title {
+                font-size: 2rem;
+            }
+            
+            .robot-image {
+                width: 200px;
+                height: 200px;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .service-item {
+                padding: 20px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="tech-banner">
+        <div class="grid-pattern"></div>
+        
+        <!-- Pulsating dots for tech effect -->
+        <div class="pulse-dot"></div>
+        <div class="pulse-dot"></div>
+        <div class="pulse-dot"></div>
+        <div class="pulse-dot"></div>
+        
+        <div class="header-text">
+            <h1 class="services-title">SERVIÇOS</h1>
+            <p class="subtitle">"Sou Gabriel Menezes, programador Front-End. <br>Auxilio pessoas e empresas na criação de sites, gestão de social media, serviços de IPTV, consultoria de FGTS e soluções elétricas."
+                <br>Tecnologia de ponta para soluções modernas
+            <br>👉 Clique na área desejada a baixo e vá direto ao site oficial 🌐⚡</p>
+
+
+</div>
+        
+        <div class="robot-container">
+            <div class="robot-image">
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/1848281c-8a6e-4083-925c-089218cff45c.png" alt="Futuristic humanoid robot with glowing blue accents and sleek metallic design, standing in a high-tech laboratory environment" />
+            </div>
+        </div>
+        
+        <div class="services-grid">
+            <div class="service-item">
+                <div class="service-icon">
+                    <i class="fas fa-tv"></i>
+                </div>
+            
+                <h3 class="service-name">  <a href="https://cripton00.github.io/iptv-kripton-toptv" target="_blank">IPTV TOPTV</a></h3>
+                <p class="service-desc"> <a href="https://cripton00.github.io/iptv-kripton-toptv" target="_blank">Streaming de alta qualidade com conteúdo exclusivo e tecnologia avançada</a></p>
+            </div>
+            
+            
+            <div class="service-item">
+                <div class="service-icon">
+                    <i class="fas fa-code"></i>
+                </div>
+                <h3 class="service-name"> <a href="https://wa.me/5513996756517?text=Eu%20quero%20sua%20ajuda%20para%20criar%20meu%20Projeto%20Web" target="_blank">FRONT-END CRIAMOS SEU SITE</a></h3>
+                <p class="service-desc"> <a href="https://wa.me/5513996756517?text=Eu%20quero%20sua%20ajuda%20para%20criar%20meu%20Projeto%20Web" target="_blank">Desenvolvimento web moderno com interfaces responsivas e experiência do usuário</a></p>
+            </div>
+            
+            <div class="service-item">
+                <div class="service-icon">
+                    <i class="fas fa-network-wired"></i>
+                </div>
+                <h3 class="service-name"><a href="https://cripton00.github.io/Marketing-Social-Midia-Gabriel-Menezes/" target="_blank">SOCIAL MIDIA</a></h3>
+                <p class="service-desc"><a href="https://cripton00.github.io/Marketing-Social-Midia-Gabriel-Menezes/" target="_blank">📢 Quer atrair mais clientes e aumentar sua presença online? impulsionar o seu negócio.</a></p>
+            </div>
+            
+            <div class="service-item">
+                <div class="service-icon">
+                    <i class="fas fa-calculator"></i>
+                </div>
+                <h3 class="service-name"> <a href="https://cripton00.github.io/FGTS-SIMULA-O-GRATUITA-VIA-WHATSAPP-FGTS/" target="_blank">SIMULAÇÃO FGTS</a></h3>
+                <p class="service-desc"> <a href="https://cripton00.github.io/FGTS-SIMULA-O-GRATUITA-VIA-WHATSAPP-FGTS/" target="_blank">Cálculos precisos e orientação especializada para seu fundo de garantia</a></p>
+            </div>
+
+            <div class="service-item">
+                <div class="service-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <h3 class="service-name"> <a href="https://cripton00.github.io/Eletricista-Instalador-Residencial-Predial-e-Comercial/" target="_blank">ELETRICISTA</a></h3>
+                <p class="service-desc"><a href="https://cripton00.github.io/Eletricista-Instalador-Residencial-Predial-e-Comercial/" target="_blank">Instalações elétricas residenciais e comerciais com segurança e qualidade</a></p>
+            </div>
+            
+            <div class="service-item">
+                <div class="service-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3 class="service-name">CYBER SEGURANÇA</h3>
+                <p class="service-desc">Proteção digital e consultoria em segurança da informação</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Efeitos interativos adicionais
+        document.addEventListener('DOMContentLoaded', function() {
+            const serviceItems = document.querySelectorAll('.service-item');
+            
+            serviceItems.forEach(item => {
+                item.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-8px)';
+                    this.style.boxShadow = '0 15px 30px rgba(0, 0, 0, 0.4)';
+                });
+                
+                item.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                    this.style.boxShadow = 'none';
+                });
+            });
+            
+            // Efeito de digitação para o título (opcional)
+            const title = document.querySelector('.services-title');
+            const originalText = title.textContent;
+            title.textContent = '';
+            
+            let i = 0;
+            function typeWriter() {
+                if (i < originalText.length) {
+                    title.textContent += originalText.charAt(i);
+                    i++;
+                    setTimeout(typeWriter, 100);
+                }
+            }
+            
+            // Iniciar efeito de digitação
+            setTimeout(typeWriter, 500);
+        });
+    </script>
+</body>
+</html>
